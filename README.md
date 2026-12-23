@@ -120,6 +120,13 @@ Use `-n 4`. The results are only `0000` and `1111`.
 `ghz_notebook.ipynb` follows the *Circuit basics* tutorial style: build, draw,
 simulate, and explain each step.
 
+## Challenges and Limitations
+
+- **Little-endian bit ordering:** Qiskit prints classical bitstrings from right to left (qubit `0` on the right, qubit `n-1` on the left). When applying an `X` gate to a single qubit, mapping the flipped qubit index to its position in the printed string requires `n - 1 - flip_qubit`.
+- **Ideal simulator (no noise):** `AerSimulator` runs without gate errors, readout errors, or decoherence. On real quantum hardware, unexpected bitstrings would appear with small probabilities alongside the ideal GHZ outcomes.
+- **Shot-to-shot variation:** Because each measurement shot is random, finite shot counts (for example, 1024 shots) produce splits close to 50/50 rather than an exact half-and-half split.
+- **Environment setup & plotting:** Matplotlib circuit drawing requires `pylatexenc`, and in headless environments figures must be saved with Matplotlib's `Agg` backend (handled by `make_figures.py` and `make_histogram.py`).
+
 ## Acknowledgements
 
 - Qiskit documentation and tutorials: used to learn the gate names, the
@@ -127,9 +134,6 @@ simulate, and explain each step.
   of the Qiskit tutorial *Circuit basics*.
 - Qiskit, Qiskit Aer, Matplotlib and pylatexenc: open-source libraries used
   by this project. Their licences apply to those packages.
-- AI coding assistant (Freebuff): helped set up the Python environment, write
-  the first code, and prepare the report. The author ran every case, read the
-  results, and compared them with the theory.
 - No other person's code was copied.
 
 ## Reproduce the results
